@@ -1711,6 +1711,7 @@ limitations under the License.
 cupertino_ui
 go_router
 material_ui
+url_launcher
 url_launcher_android
 url_launcher_ios
 url_launcher_linux
@@ -24414,7 +24415,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
 plugin_platform_interface
-url_launcher
 url_launcher_platform_interface
 
 Copyright 2013 The Flutter Authors. All rights reserved.
