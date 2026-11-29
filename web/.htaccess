@@ -1,48 +1,29 @@
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
-Header always set Content-Security-Policy "upgrade-insecure-requests;"
-
-AddType font/ttf .ttf
 AddType application/wasm .wasm
+AddType text/javascript .mjs
+AddType font/ttf .ttf
+AddType font/otf .otf
 
-ExpiresActive On
-ExpiresByType font/ttf "access plus 1 months"
-ExpiresByType text/css "access plus 1 weeks"
-ExpiresByType application/javascript "access plus 1 weeks"
-ExpiresByType application/x-javascript "access plus 1 weeks"
-ExpiresByType image/gif "access plus 1 months"
-ExpiresByType image/jpeg "access plus 1 months"
-ExpiresByType image/png "access plus 1 months"
-ExpiresByType image/x-icon "access plus 1 months"
+# Caching (flutter build web --web-content-hash):
+# - By default browsers revalidate before using a cached copy (a cheap 304 if
+#   unchanged). This covers index.html and flutter_bootstrap.js, which name
+#   the current hashed files, and canvaskit/**, which is bundled without hash
+#   (--no-web-resources-cdn) and changes with Flutter upgrades.
+# - Content-hashed files never change under their name, e.g.
+#   main.dart.6376c5e1.js or assets/google_fonts/OpenSans-Bold.d8229f82.ttf.
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
 
+    <FilesMatch "\.[0-9a-f]{8,}\.[A-Za-z0-9]+$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# Compression of what the app is made of. Images like PNG are compressed
+# already.
 <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json
     AddOutputFilterByType DEFLATE application/wasm
-
-    AddOutputFilterByType DEFLATE text/html
-    AddOutputFilterByType DEFLATE text/css
-    AddOutputFilterByType DEFLATE text/javascript
-    AddOutputFilterByType DEFLATE text/xml
-    AddOutputFilterByType DEFLATE text/plain
-    AddOutputFilterByType DEFLATE image/x-icon
-    AddOutputFilterByType DEFLATE image/svg+xml
-    AddOutputFilterByType DEFLATE application/rss+xml
-    AddOutputFilterByType DEFLATE application/javascript
-    AddOutputFilterByType DEFLATE application/x-javascript
-    AddOutputFilterByType DEFLATE application/xml
-    AddOutputFilterByType DEFLATE application/xhtml+xml
-    AddOutputFilterByType DEFLATE application/x-font
-    AddOutputFilterByType DEFLATE application/x-font-truetype
-    AddOutputFilterByType DEFLATE application/x-font-ttf
-    AddOutputFilterByType DEFLATE application/x-font-otf
-    AddOutputFilterByType DEFLATE application/x-font-opentype
-    AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
-    AddOutputFilterByType DEFLATE font/ttf
-    AddOutputFilterByType DEFLATE font/otf
-    AddOutputFilterByType DEFLATE font/opentype
-
-    # For Olders Browsers Which Can't Handle Compression
-    BrowserMatch ^Mozilla/4 gzip-only-text/html
-    BrowserMatch ^Mozilla/4\.0[678] no-gzip
-    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+    AddOutputFilterByType DEFLATE font/ttf font/otf
+    AddOutputFilterByType DEFLATE image/svg+xml image/x-icon
 </IfModule>

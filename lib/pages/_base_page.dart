@@ -48,11 +48,11 @@ class _BasePageState extends State<BasePage> {
       return;
     }
     switch (event.logicalKey) {
-      case LogicalKeyboardKey.arrowDown:
-      case LogicalKeyboardKey.pageDown:
+      case .arrowDown:
+      case .pageDown:
         widget.onScrollUpRequest();
-      case LogicalKeyboardKey.arrowUp:
-      case LogicalKeyboardKey.pageUp:
+      case .arrowUp:
+      case .pageUp:
         widget.onScrollDownRequest();
     }
   }

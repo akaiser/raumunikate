@@ -29,20 +29,20 @@ class const TwoColumnsSection({
     xl: (_) => _TwoColumn(
       _image,
       _content,
-      _flipWidgets,
-      _leftHasMoreFlex,
       _xlContentPadding,
       _backgroundImage,
       _backgroundColor,
+      flipWidgets: _flipWidgets,
+      leftHasMoreFlex: _leftHasMoreFlex,
     ),
     m: (_) => _TwoColumn(
       _image,
       _content,
-      _flipWidgets,
-      _leftHasMoreFlex,
       _mContentPadding,
       _backgroundImage,
       _backgroundColor,
+      flipWidgets: _flipWidgets,
+      leftHasMoreFlex: _leftHasMoreFlex,
     ),
   );
 }
@@ -50,13 +50,13 @@ class const TwoColumnsSection({
 class const _TwoColumn(
   final Widget _image,
   final Widget _content,
-  // ignore: avoid_positional_boolean_parameters
-  final bool _flipWidgets,
-  final bool _leftHasMoreFlex,
+
   final EdgeInsetsGeometry _contentPadding,
   final String? _backgroundImage,
-  final Color? _backgroundColor,
-) extends StatelessWidget {
+  final Color? _backgroundColor, {
+  required final bool _flipWidgets,
+  required final bool _leftHasMoreFlex,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = Flexible(

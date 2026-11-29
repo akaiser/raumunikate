@@ -5,7 +5,6 @@ import 'package:raumunikate/pages/_shared/ui/clickable_region.dart';
 class const HoverRegion({
   required final Widget Function(
     BuildContext context,
-    // ignore: avoid_positional_boolean_parameters
     bool isHovering,
     Widget? child,
   )

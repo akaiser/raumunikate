@@ -17,8 +17,8 @@ extension WidgetTesterExt on WidgetTester {
   }
 
   void expectType(Type type, Iterable<Type> types) {
-    for (final _type in types) {
-      expect(find.byType(_type), _type == type ? findsOneWidget : findsNothing);
+    for (final type in types) {
+      expect(find.byType(type), type == type ? findsOneWidget : findsNothing);
     }
   }
 
